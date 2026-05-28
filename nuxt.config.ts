@@ -1,7 +1,34 @@
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.googletagmanager.com https://*.google.com https://*.doubleclick.net",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "img-src 'self' https: data:",
+  "connect-src 'self' https://*.google.com https://*.doubleclick.net https://*.googlesyndication.com",
+  "frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com",
+  "frame-ancestors 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "upgrade-insecure-requests",
+].join("; ")
+
+const securityHeaders = {
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
+  'Content-Security-Policy': csp,
+}
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
   devtools: { enabled: true },
   ssr: false,
+  routeRules: {
+    '/**': { headers: securityHeaders },
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'ko' },
